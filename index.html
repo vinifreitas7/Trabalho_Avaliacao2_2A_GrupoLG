@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"  />
+    <meta name="viewport"  content="width=device-width, initial-scale=1"  />
+    <title>Quiz Corporativo - LG</title>
+
+    <!-- Link para o CSS local (sem CDN) -->
+    <link rel="stylesheet" href="css/styles.css">  />
+
+    <!-- - Projeto roda offline.
+       - Estrutura simples: área de introdução, perguntas, controles e tela de resultados.
+    -->
+</head>
+<body>
+    <main class="app">
+        <!-- Tela inicial / introdução -->
+        <section id="intro" class="screen active">
+        <h1>Quiz Corporativo - LG</h1>
+        <p>
+            Tema: Mix (História / Produtos / Inovação / Cultura)
+        </p>
+        <p>
+            Instruções rápidas:
+        <ul>
+            <li>10 questões, 5 alternativas (A-E).</li>
+            <li>Temporizador por questão (Configurável).</li>
+            <li>Ao expirar, avança automaticamente para a próxima pergunta.</li>
+        </ul>
+        </p>
+
+        <div class="controls">
+            <label for="timePerQuestion">Tempo por questão (segundos): </label>
+            <input id="timePerQuestion" type="number" min="5" max="600" value="25"  />
+            <button id="startBtn" class="btn">Iniciar Quiz</button>
+        </div>
+
+        <p class="small">Teste localmente abrindo este arquivo via double-click (arquivo local).</p>
+        </section>
+
+        <!-- Área do Quiz -->
+        <section id="quiz" class="screen">
+            <div class="topbar">
+                <div class="timer">Tempo: <span id="timerDisplay">00:00</span></div>
+                <div class="progress">Pergunta <span id="currentIndex">1</span> / 10</div>
+            </div>
+
+            <article id="questionCard" class="question-card" aria-live="polite">
+            <!-- O fundo muda via CSS a partir de uma classe que indica o número da pergunta -->
+             <div class="overlay"></div>
+             <div class="q-content">
+                <h2 id="questionText">Pergunta vai aqui</h2>
+
+                <form id="answersForm" autocomplete="off" aria-label="Alternativas">
+                <!-- Alternativas inseridas dinamicamente -->    
+                </form>             
+            </div>
+            </article>
+
+            <div class="nav">
+                <button id="prevBtn" class="btn secondary">Anterior</button>
+                <button id="nextBtn" class="btn">Próxima</button>
+                <button id="submitBtn" class="btn primary">Enviar / Finalizar</button>
+            </div>
+        </section>
+
+        <!-- Tela de resultados -->
+        <section id="result" class="screen">
+            <h2>Resultado</h2>
+            <p id="scoreText">Vôce marcou 1 / 10</p>
+
+            <div id="wrongListContainer">
+                <h3>Respostas incorretas</h3>
+                <ol id="wrongList"></ol>
+            </div>
+
+            <div class="result-actions">
+                <button id="restartBtn" class="btn">Refazer Quiz</button>
+                <button id="downloadBtn" class="btn">Salvar respostas</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Script principal -->
+    <script src="js/app.js"></script> 
+</body>
+</html>

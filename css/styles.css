@@ -1,0 +1,207 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root{
+    --bg:#0f1724;
+    --card-bg: rgba(255,255,255,0.06);
+    --accent:#e60012; /* cor de destaque inspirada em vermelho LG */
+    --text:#f3f4f6;
+    --muted:#cbd5e1;
+    --max-width:#1000px;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #071026 0%, #0b1b2b 100%);
+    color:var(--text);
+    min-height: 100vh;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Container app */
+.app{
+    width:100%;
+    max-width:var(--max-width);
+}
+
+/* Each main screen: intro, quiz, result */
+.screen{
+    display:none;
+    background:var(--card-bg);
+    padding:20px;
+    border-radius:12px;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+}
+
+.screen.active{
+    display:block;
+}
+
+/* Header */
+h1{
+    font-size:1.6rem;
+    margin-bottom:6px;
+}
+small, .small{
+    color:var(--muted);
+    font-size:0.9rem;
+}
+
+/* Controls */
+.controls{
+    margin-top:12px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+.controls input[type="number"]{
+    width:100px;
+    padding:6px 8px;
+    border-radius:6px;
+    border:1px solid rgba(255,255,255,0.08);
+    background:rgba(255,255,255,0.03);
+    color:var(--text);
+}
+
+/* Buttons */
+.btn{
+    padding:8px 12px;
+    border-radius:8px;
+    background:transparent;
+    color:var(--text);
+    border:1px solid rgba(255,255,255,0.08);
+    cursor:pointer;
+}
+.btn:hover{ transform:translateY(-2px); }
+.btn.primary{
+    background:var(--accent);
+    color:white;
+    border:none;
+}
+.btn.secondary{
+    background:transparent;
+}
+
+/* Quiz topbar */
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+}
+.timer, .progress{
+    color:var(--muted);
+}
+
+/* Question card with changing background */
+.question-card{
+    position:relative;
+    height:360px;
+    border-radius:10px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:14px;
+    background-size:cover;
+    background-position:center;
+}
+
+/* overlay to ensure text readable on backgrounds */
+.question-card .overlay{
+    position:absolute;
+    inset:0;
+    background: linear-gradient(180deg, rgba(2,6,23,0.45), rgba(2,6,23,0.55));
+    pointer-events:none;
+}
+
+/* content area inside question card */
+.q-content{
+    position:relative;
+    z-index:2;
+    padding:20px;
+    max-width:860px;
+    width:100%;
+    color:var(--text);
+}
+
+/* question text */
+#questionText{
+    font-size:1.25rem;
+    margin-bottom:12px;
+}
+
+/* answers list */
+#answersForm{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+.answer{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    border-radius:8px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.03);
+    cursor:pointer;
+}
+.answer input[type="radio"]{
+    transform:scale(1.15);
+}
+
+/* navigation buttons row */
+.nav{
+    display:flex;
+    gap:8px;
+    justify-content:flex-end;
+    margin-top:10px;
+}
+
+/* result section */
+#result h2{ margin-bottom:8px; }
+#scoreText{
+    font-weight:700;
+    margin-bottom:12px;
+}
+#wrongListContainer{ margin-top:8px; color:var(--muted); }
+#wrongList li{ margin-bottom:6px; }
+
+/* background images per question (classes q-bg-1 ... q-bg-10)
+   Elas apontam para arquivos locais na pasta "imagens/". 
+*/
+
+
+.question-card.q-bg-1{ background-image: url('../imagens/q1.jpg'); }
+.question-card.q-bg-2{ background-image: url('../imagens/q2.jpg'); }
+.question-card.q-bg-3{ background-image: url('../imagens/q3.jpg'); }
+.question-card.q-bg-4{ background-image: url('../imagens/q4.jpg'); }
+.question-card.q-bg-5{ background-image: url('../imagens/q5.jpg'); }
+.question-card.q-bg-6{ background-image: url('../imagens/q6.jpg'); }
+.question-card.q-bg-7{ background-image: url('../imagens/q7.jpg'); }
+.question-card.q-bg-8{ background-image: url('../imagens/q8.jpg'); }
+.question-card.q-bg-9{ background-image: url('../imagens/q9.jpg'); }
+.question-card.q-bg-10{ background-image: url('../imagens/q10.jpg'); }
+
+/* Responsividade */
+@media (max-width:700px){
+    #answersForm{ grid-template-columns:1fr; }
+    .question-card{ height:420px; }
+
+.answer.correct {
+    background-color: rgba(0, 200, 0, 0.4);
+    border: 1px solid #00ff00;
+}
+
+.answer.wrong {
+    background-color: rgba(200, 0, 0, 0.4);
+    border: 1px solid #ff0000;
+}
+}
