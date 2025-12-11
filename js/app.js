@@ -1,14 +1,14 @@
 /* js/script.js
    Lógica do Quiz Corporativo — LG
-   - Carrega perguntas
-   - Controla temporizador por questão
+   - Carregar perguntas
+   - Controla o temporizador por questão
    - Avança automaticamente quando o tempo expira
    - Registra respostas, mostra resultado e lista de erros
    - Funciona localmente (offline)
 */
 
 /* ===================== CONFIGURAÇÃO ===================== */
-/* Tempo padrão por questão (segundos).
+/* Tempo padrão por questão exibido em segundos.
  o valor real é lido do input #timePerQuestion antes de iniciar.
 */
 const DEFAULT_TIME_PER_QUESTION = 25;
@@ -19,7 +19,7 @@ const ENABLE_LOCAL_SAVE = true;
 
 /* ===================== DADOS DO QUIZ ===================== */
 /* Lista de questões (10), com 5 alternativas cada (A–E).
-   Cada objeto: { question, options: [A,B,C,D,E], answer: 'A'|'B'|'C'|'D'|'E' }
+   Cada objeto: { question (texto da pergunta), options (lista de alternativas): [A,B,C,D,E], answer (respostas): 'A'|'B'|'C'|'D'|'E' }
 */
 const QUESTIONS = [
   {
@@ -166,7 +166,7 @@ let timeLeft = DEFAULT_TIME_PER_QUESTION;
 /* ===================== FUNÇÕES AUXILIARES ===================== */
 
 /**
- * Formata segundos em mm:ss
+ * formata segundos em mm:ss
  * @param {number} seconds
  * @returns {string}
  */
@@ -177,7 +177,7 @@ function formatTime(seconds){
 }
 
 /**
- * Tocar a tela de uma seção e esconder as outras
+ * troca a tela atual do quiz e esconde todas as outras, mostrando apenas a tela escolhida
  * @param {HTMLElement} el
  */
 function showScreen(el){
@@ -187,19 +187,17 @@ function showScreen(el){
 
 /* ===================== LÓGICA DE EXIBIÇÃO ===================== */
 
-/**
- * Renderiza a pergunta atual na tela.
- */
+ /* renderiza a pergunta atual na tela */
 function renderQuestion(){
   const qObj = QUESTIONS[currentIndex];
-  // Atualiza índice e texto
+  // atualiza o número e o texto da pergunta
   currentIndexEl.textContent = (currentIndex+1) + '';
   questionText.textContent = qObj.question;
 
-  // Atualiza classe de background (q-bg-1 ... q-bg-10)
+  // atualiza a classe de background (q-bg-1 - q-bg-10)
   questionCard.className = 'question-card q-bg-' + (currentIndex+1);
 
-  // Limpa alternativas e cria inputs radio (A..E)
+  // limpa alternativas e constrói as novas alternativas (A - E)
   answersForm.innerHTML = '';
 
   const optionLabels = ['A','B','C','D','E'];
@@ -214,7 +212,7 @@ function renderQuestion(){
     radio.value = optionLabels[i];
     radio.id = 'opt_' + optionLabels[i];
 
-    // Se o usuário já respondeu, marcar
+    // se o usuário já respondeu, marcar
     if(userAnswers[currentIndex] === optionLabels[i]){
       radio.checked = true;
     }
@@ -231,13 +229,13 @@ function renderQuestion(){
     label.appendChild(spanLetter);
     label.appendChild(spanText);
 
-    // clique no label também seleciona o radio
+    // clique no label também seleciona o radio (clique mais fácil)
     label.addEventListener('click', () => {
       // marcar o radio 
       radio.checked = true;
 
-      const correct = qObj.answer; // resposta correta ex: "C"
-      const user = label.getAttribute('data-option'); // alternativa escolhida
+      const correct = qObj.answer; // resposta correta 
+      const user = label.getAttribute('data-option'); // alternativa escolhida pelo usuário
 
       saveAnswer(user);
 
@@ -268,16 +266,16 @@ function renderQuestion(){
     answersForm.appendChild(label);
   });
 
-  // Atualiza estado dos botões prev/next
+  // atualiza estado dos botões prev/next
   prevBtn.disabled = (currentIndex === 0);
   nextBtn.disabled = (currentIndex === QUESTIONS.length - 1);
 
-  // Reset timer para a pergunta atual
+  // resetar o timer para a pergunta atual
   resetTimer();
 }
 
 /**
- * Salva a resposta do usuário localmente no array.
+ * aalva a resposta do usuário localmente no array
  * @param {string} letter - 'A'..'E'
  */
 function saveAnswer(letter){
@@ -290,7 +288,7 @@ function saveAnswer(letter){
 /* ===================== TEMPORIZADOR ===================== */
 
 /**
- * Inicializa o temporizador com n segundos.
+ * inicializa o temporizador com n segundos
  * @param {number} seconds
  */
 function startTimer(seconds){
@@ -301,7 +299,7 @@ function startTimer(seconds){
     timeLeft--;
     timerDisplay.textContent = formatTime(timeLeft);
     if (timeLeft <= 0){
-      // tempo esgotou -> avançar automaticamente
+      // quando o tempo esgotar avançar automaticamente
       stopTimer();
       handleTimeExpired();
     }
@@ -309,7 +307,7 @@ function startTimer(seconds){
 }
 
 /**
- * Para o temporizador atual
+ * para o temporizador atual
  */
 function stopTimer(){
   if (timer !== null){
@@ -319,7 +317,7 @@ function stopTimer(){
 }
 
 /**
- * Reinicia o temporizador usando o valor do input ou padrão.
+ * reinicia o temporizador usando o tempo do usuário ou o padrão.
  */
 function resetTimer(){
   const configured = parseInt(document.getElementById('timePerQuestion').value, 10);
@@ -328,18 +326,18 @@ function resetTimer(){
 }
 
 /**
- * Ação quando o tempo expira em uma pergunta:
- * - avança para a próxima pergunta (se houver)
- * - ou submete o quiz automaticamente se for a última
+ * quando o tempo expirar em uma pergunta:
+ * - avança para a próxima pergunta (se ainda tiver)
+ * - ou finaliza o quiz automaticamente se for a última
  */
 function handleTimeExpired(){
-  // marcar como nulo se não respondeu, já está null por padrão
-  // Avançar
+  // marcar como nulo se não responder
+  // se não for a última pergunta avança para a próxima, se for a última finaliza o quiz
   if (currentIndex < QUESTIONS.length - 1){
     currentIndex++;
     renderQuestion();
   } else {
-    // última pergunta -> submeter automaticamente
+    // se o timer zerar vai para a próxima pergunta 
     finalizeQuiz();
   }
 }
@@ -347,7 +345,7 @@ function handleTimeExpired(){
 /* ===================== NAVEGAÇÃO ===================== */
 
 prevBtn.addEventListener('click', () => {
-  // parar timer enquanto troca
+  // para o temporizador enquanto acontece a troca de questão
   stopTimer();
   if (currentIndex > 0){
     currentIndex--;
@@ -356,7 +354,7 @@ prevBtn.addEventListener('click', () => {
 });
 
 nextBtn.addEventListener('click', () => {
-  // salvar resposta selecionada (se houver)
+  // salva a resposta selecionada 
   const selected = answersForm.answer ? answersForm.answer.value : null;
   if (selected) saveAnswer(selected);
 
@@ -368,11 +366,11 @@ nextBtn.addEventListener('click', () => {
 });
 
 submitBtn.addEventListener('click', () => {
-  // antes de submeter, salvar seleção atual
+  // funciona para que a resposta marcada seja salva antes de calcular o resultado final 
   const selected = answersForm.answer ? answersForm.answer.value : null;
   if (selected) saveAnswer(selected);
 
-  // confirmação simples 
+  // confirmação simples para a finalização do quiz 
   if (confirm('Deseja finalizar e enviar o quiz agora?')) {
     finalizeQuiz();
   }
@@ -381,12 +379,12 @@ submitBtn.addEventListener('click', () => {
 /* ===================== FINALIZAÇÃO E RESULTADO ===================== */
 
 /**
- * Calcula pontuação, apresenta tela de resultado e lista de erros.
+ * Calcula a pontuação e apresenta a tela de resultado e lista de erros
  */
 function finalizeQuiz(){
   stopTimer();
 
-  // Calcular acertos
+  // Calcula os acertos totais
   let correctCount = 0;
   const wrongs = [];
 
@@ -405,7 +403,7 @@ function finalizeQuiz(){
     }
   });
 
-  // Exibir resultados
+  // Exibe o resultado
   scoreText.textContent = `Você marcou ${correctCount} / ${QUESTIONS.length}`;
   wrongList.innerHTML = '';
   if (wrongs.length === 0){
@@ -420,7 +418,7 @@ function finalizeQuiz(){
     });
   }
 
-  // salvar resultado no localStorage
+  // salva o resultado no localStorage
   if (ENABLE_LOCAL_SAVE){
     const resultObj = {
       date: new Date().toISOString(),
@@ -448,7 +446,7 @@ restartBtn.addEventListener('click', () => {
 });
 
 downloadBtn.addEventListener('click', () => {
-  // faz download das respostas em JSON 
+  // faz o download das respostas em JSON 
   const payload = {
     date: new Date().toISOString(),
     questionsCount: QUESTIONS.length,
@@ -468,31 +466,30 @@ downloadBtn.addEventListener('click', () => {
 /* ===================== INÍCIO DO QUIZ ===================== */
 
 startBtn.addEventListener('click', () => {
-  // ler configuração de tempo por questão
+  // ler o tempo por questão
   const configured = parseInt(timeInput.value, 10);
   const timePerQuestion = Number.isInteger(configured) && configured >=5 ? configured : DEFAULT_TIME_PER_QUESTION;
-  // salvar valor no input (normaliza)
+  // salva o valor do temporizados no input
   timeInput.value = timePerQuestion;
 
-  // resetar dados
+  // reseta os dados
   userAnswers = new Array(QUESTIONS.length).fill(null);
   currentIndex = 0;
 
-  // esconder intro, mostrar quiz
+  // esconde a intro e mostra o quiz
   showScreen(quizScreen);
 
   // renderizar a primeira pergunta e iniciar contador
   renderQuestion();
 
-  // pré-carregar imagens (melhora experiência offline)
+  // pré-carregar as imagens
   preloadImages();
 });
 
 /* ===================== PRELOAD DE IMAGENS ===================== */
 
 /**
- * Pré-carrega as imagens q1.jpg ... q10.jpg na pasta imagens/
- * Isso melhora a troca de fundo entre questões.
+ * pré-carrega as imagens e melhora a troca de fundo entre as questões.
  */
 function preloadImages(){
   for (let i = 1; i <= QUESTIONS.length; i++){
@@ -503,7 +500,6 @@ function preloadImages(){
 
 /* ===================== RESTAURAR PROGRESSO (OPCIONAL) ===================== */
 
-// (Descomente para restaurar automaticamente)
 // window.addEventListener('load', () => {
 //   const saved = localStorage.getItem('lg_quiz_answers');
 //   if (saved){
@@ -517,7 +513,7 @@ function preloadImages(){
 // });
 
 /* ===================== ACESSIBILIDADE E TECLAS ===================== */
-/* Atalho: tecla Enter para avançar para próxima */
+/* tecla Enter para avançar para próxima (opcional) */
 document.addEventListener('keydown', (e) => {
   if (!quizScreen.classList.contains('active')) return;
   if (e.key === 'Enter'){

@@ -5,10 +5,10 @@
     <meta name="viewport"  content="width=device-width, initial-scale=1"  />
     <title>Quiz Corporativo - LG</title>
 
-    <!-- Link para o CSS local (sem CDN) -->
-    <link rel="stylesheet" href="css/styles.css">  />
+    <!-- link para o CSS local sem o uso de CDN -->
+    <link rel="stylesheet" href="css/styles.css">  
 
-    <!-- - Projeto roda offline.
+    <!-- o projeto roda offline.
        - Estrutura simples: área de introdução, perguntas, controles e tela de resultados.
     -->
 </head>
@@ -18,13 +18,13 @@
         <section id="intro" class="screen active">
         <h1>Quiz Corporativo - LG</h1>
         <p>
-            Tema: Mix (História / Produtos / Inovação / Cultura)
+            Tema: LG (História / Produtos / Inovação / Cultura)
         </p>
         <p>
             Instruções rápidas:
         <ul>
             <li>10 questões, 5 alternativas (A-E).</li>
-            <li>Temporizador por questão (Configurável).</li>
+            <li>Temporizador por questão (Ajustável).</li>
             <li>Ao expirar, avança automaticamente para a próxima pergunta.</li>
         </ul>
         </p>
@@ -46,13 +46,13 @@
             </div>
 
             <article id="questionCard" class="question-card" aria-live="polite">
-            <!-- O fundo muda via CSS a partir de uma classe que indica o número da pergunta -->
+            <!-- a imagem de fundo muda de acordo com a questão -->
              <div class="overlay"></div>
              <div class="q-content">
-                <h2 id="questionText">Pergunta vai aqui</h2>
+                <h2 id="questionText">Pergunta</h2>
 
                 <form id="answersForm" autocomplete="off" aria-label="Alternativas">
-                <!-- Alternativas inseridas dinamicamente -->    
+                <!-- alternativas são inseridas de acordo com a questão atual -->    
                 </form>             
             </div>
             </article>
@@ -64,7 +64,7 @@
             </div>
         </section>
 
-        <!-- Tela de resultados -->
+        <!-- exibe a tela de resultados -->
         <section id="result" class="screen">
             <h2>Resultado</h2>
             <p id="scoreText">Vôce marcou 1 / 10</p>
@@ -81,7 +81,7 @@
         </section>
     </main>
 
-    <!-- Script principal -->
+    <!-- script principal -->
     <script src="js/app.js"></script> 
 </body>
 </html>

@@ -7,7 +7,7 @@
 :root{
     --bg:#0f1724;
     --card-bg: rgba(255,255,255,0.06);
-    --accent:#e60012; /* cor de destaque inspirada em vermelho LG */
+    --accent:#e60012; /* cor de destaque inspirada no vermelho da LG */
     --text:#f3f4f6;
     --muted:#cbd5e1;
     --max-width:#1000px;
@@ -24,13 +24,13 @@ body{
     padding: 20px;
 }
 
-/* Container app */
+/* estrutura principal do app */
 .app{
     width:100%;
     max-width:var(--max-width);
 }
 
-/* Each main screen: intro, quiz, result */
+/* telas principais do site: introdução, quiz, resultado */
 .screen{
     display:none;
     background:var(--card-bg);
@@ -43,7 +43,7 @@ body{
     display:block;
 }
 
-/* Header */
+/* estilização da parte superior do layout */
 h1{
     font-size:1.6rem;
     margin-bottom:6px;
@@ -53,7 +53,7 @@ small, .small{
     font-size:0.9rem;
 }
 
-/* Controls */
+/* controles */
 .controls{
     margin-top:12px;
     display:flex;
@@ -69,7 +69,7 @@ small, .small{
     color:var(--text);
 }
 
-/* Buttons */
+/* estilização dos botões (cor, borda, tamanho e etc) */
 .btn{
     padding:8px 12px;
     border-radius:8px;
@@ -88,7 +88,7 @@ small, .small{
     background:transparent;
 }
 
-/* Quiz topbar */
+/* barra superior do quiz */
 .topbar{
     display:flex;
     justify-content:space-between;
@@ -99,7 +99,7 @@ small, .small{
     color:var(--muted);
 }
 
-/* Question card with changing background */
+/* pergunta com imagem de fundo que muda conforme a questão */
 .question-card{
     position:relative;
     height:360px;
@@ -113,7 +113,7 @@ small, .small{
     background-position:center;
 }
 
-/* overlay to ensure text readable on backgrounds */
+/* overlay para deixar o texto legivel sobre a imagem de fundo */
 .question-card .overlay{
     position:absolute;
     inset:0;
@@ -121,7 +121,7 @@ small, .small{
     pointer-events:none;
 }
 
-/* content area inside question card */
+/* área onde ficam o texto das perguntas e alternativas */
 .q-content{
     position:relative;
     z-index:2;
@@ -131,13 +131,13 @@ small, .small{
     color:var(--text);
 }
 
-/* question text */
+/* estilização do texto da pergunta */
 #questionText{
     font-size:1.25rem;
     margin-bottom:12px;
 }
 
-/* answers list */
+/* estilização das alternativas do quiz */
 #answersForm{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -157,7 +157,7 @@ small, .small{
     transform:scale(1.15);
 }
 
-/* navigation buttons row */
+/* estilização dos botões de navegação */
 .nav{
     display:flex;
     gap:8px;
@@ -165,7 +165,7 @@ small, .small{
     margin-top:10px;
 }
 
-/* result section */
+/* estilização da tela de resultados */
 #result h2{ margin-bottom:8px; }
 #scoreText{
     font-weight:700;
@@ -174,9 +174,7 @@ small, .small{
 #wrongListContainer{ margin-top:8px; color:var(--muted); }
 #wrongList li{ margin-bottom:6px; }
 
-/* background images per question (classes q-bg-1 ... q-bg-10)
-   Elas apontam para arquivos locais na pasta "imagens/". 
-*/
+/* imagem de fundo para cada pergunta (classes q-bg-1 até q-bg-10) */
 
 
 .question-card.q-bg-1{ background-image: url('../imagens/q1.jpg'); }
@@ -189,11 +187,7 @@ small, .small{
 .question-card.q-bg-8{ background-image: url('../imagens/q8.jpg'); }
 .question-card.q-bg-9{ background-image: url('../imagens/q9.jpg'); }
 .question-card.q-bg-10{ background-image: url('../imagens/q10.jpg'); }
-
-/* Responsividade */
-@media (max-width:700px){
-    #answersForm{ grid-template-columns:1fr; }
-    .question-card{ height:420px; }
+ 
 
 .answer.correct {
     background-color: rgba(0, 200, 0, 0.4);
@@ -204,4 +198,9 @@ small, .small{
     background-color: rgba(200, 0, 0, 0.4);
     border: 1px solid #ff0000;
 }
+
+/* responsividade */
+@media (max-width:700px){
+    #answersForm{ grid-template-columns:1fr; }
+    .question-card{ height:420px; }
 }
